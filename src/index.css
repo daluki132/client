@@ -1,0 +1,340 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E VARIÁVEIS (TEMA ESCURO CLEAN)
+   ========================================================================== */
+:root {
+  --bg-principal: #0d1117;     /* Fundo escuro profundo, estilo GitHub */
+  --bg-card: #161b22;          /* Fundo dos cards e tabelas */
+  --bg-input: #21262d;         /* Fundo dos campos de texto */
+  --texto-puro: #ffffff;
+  --texto-principal: #c9d1d9;  /* Texto comum legível */
+  --texto-secundario: #8b949e; /* Textos de suporte e labels */
+  
+  --cor-accent: #8a2be2;       /* Roxo Neon moderno */
+  --cor-accent-hover: #9932cc;
+  --cor-deletar: #f85149;      /* Vermelho suave para exclusão */
+  --cor-deletar-hover: #b62324;
+  --cor-preco: #58a6ff;        /* Azul brilhante para destacar valores comerciais */
+  --borda: #30363d;            /* Linhas finas e discretas */
+  
+  /* Fonte extremamente limpa e profissional */
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-principal);
+  color: var(--texto-principal);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente tudo na tela */
+  align-items: flex-start;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* O container principal limita a largura para que o app fique compacto e elegante no centro */
+#root {
+  width: 100%;
+  max-width: 680px; 
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+/* ==========================================================================
+   MENU SUPERIOR (HEADER)
+   ========================================================================== */
+.header-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--borda); /* Corrigido para remover aviso */
+  padding-bottom: 24px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--texto-puro);
+}
+
+.nav-links {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-links a {
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--texto-puro);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Destaca o botão da página em que o usuário está */
+.nav-links a.active-btn {
+  background-color: var(--cor-accent);
+  color: var(--texto-puro);
+}
+
+.nav-links a.active-btn:hover {
+  background-color: var(--cor-accent-hover);
+}
+
+/* ==========================================================================
+   TÍTULOS E SUBTÍTULOS CENTRALIZADOS
+   ========================================================================== */
+h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--texto-puro);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.subtitulo {
+  font-size: 14px;
+  color: var(--texto-secundario);
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.subtitulo strong {
+  color: var(--cor-accent);
+}
+
+/* ==========================================================================
+   CARD CONTAINER (BLOCO PRINCIPAL SEPARADO DO FUNDO)
+   ========================================================================== */
+.card-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: rgba(0, 0, 0, 0.4) 0px 15px 30px -5px;
+}
+
+/* ==========================================================================
+   TABELA DE PRODUTOS ULTRA CLEAN
+   ========================================================================== */
+.tabela-estoque {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.tabela-estoque th {
+  padding: 12px 16px;
+  color: var(--texto-secundario);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 1px solid var(--borda); /* Corrigido para remover aviso */
+}
+
+.tabela-estoque td {
+  padding: 16px;
+  border-bottom: 1px solid rgba(48, 54, 61, 0.5); /* Corrigido para remover aviso */
+  vertical-align: middle;
+}
+
+.tabela-estoque tr:last-child td {
+  border-bottom: none; /* Corrigido para remover aviso */
+}
+
+.nome-produto {
+  font-weight: 600;
+  color: var(--texto-puro);
+}
+
+.preco-produto {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 600;
+  color: var(--cor-preco);
+}
+
+/* Badges / Tags das categorias dentro da tabela */
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  background-color: rgba(138, 43, 226, 0.15);
+  color: #c581ff;
+  border: 1px solid rgba(138, 43, 226, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   FORMULÁRIOS E INPUTS
+   ========================================================================== */
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  letter-spacing: 0.8px;
+}
+
+.form-grupo input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--texto-puro);
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-grupo input:focus {
+  outline: none;
+  border-color: var(--cor-accent);
+  box-shadow: rgba(138, 43, 226, 0.25) 0px 0px 0px 3px;
+}
+
+.form-grupo input::placeholder {
+  color: #484f58;
+}
+
+/* ==========================================================================
+   BOTÕES E COMPONENTES DE INTERAÇÃO
+   ========================================================================== */
+.btn {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Botão principal (Cadastrar / Salvar) */
+.btn-primary {
+  background-color: var(--cor-accent);
+  color: var(--texto-puro);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-primary:hover {
+  background-color: var(--cor-accent-hover);
+}
+
+/* Botão de Editar dentro da tabela */
+.btn-table-edit {
+  background-color: var(--bg-input);
+  color: var(--texto-principal);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--borda);
+}
+
+.btn-table-edit:hover {
+  background-color: var(--cor-accent);
+  color: var(--texto-puro);
+  border-color: transparent;
+}
+
+/* Botão de Excluir */
+.btn-delete {
+  background-color: transparent;
+  color: var(--cor-deletar);
+  border: 1px solid rgba(248, 81, 73, 0.2);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-delete:hover {
+  background-color: rgba(248, 81, 73, 0.1);
+  border-color: var(--cor-deletar);
+}
+
+.link-voltar {
+  display: inline-block;
+  color: var(--cor-accent);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+
+.link-voltar:hover {
+  text-decoration: underline;
+  color: var(--cor-accent-hover);
+}
+
+.flex-botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ==========================================================================
+   BARRA DE PESQUISA SUPER CLEAN
+   ========================================================================== */
+.container-pesquisa {
+  width: 100%;
+  margin-bottom: 8px; /* Diminuído para aproximar mais do título de forma sutil */
+}
+
+.input-pesquisa {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #161b22; /* Mesma cor do card para integrar perfeitamente */
+  border: 1px solid #30363d; /* Borda bem fina e discreta */
+  border-radius: 6px; /* Cantos levemente suavizados, combinando com a tabela */
+  padding: 10px 14px; /* Menor e mais compacta */
+  color: var(--texto-puro);
+  font-size: 14px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Quando o usuário clica para digitar */
+.input-pesquisa:focus {
+  outline: none;
+  border-color: var(--cor-accent); /* Ganha o detalhe em roxo */
+  background-color: #1f2631; /* Dá uma leve clareada no fundo indicando foco */
+  box-shadow: rgba(138, 43, 226, 0.15) 0px 0px 0px 3px;
+}
+
+/* Deixa o texto do "Pesquisar..." mais discreto */
+.input-pesquisa::placeholder {
+  color: #57606a; 
+  font-weight: 500;
+}
